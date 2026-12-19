@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Lahore Day Trip Planner</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7f5;
+  color: #18352a;
+}
+header {
+  background: #145c40;
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+}
+header h1 { margin: 0 0 10px; }
+header p { margin: 0; }
+main {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 0 16px;
+}
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 15px #00000010;
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin: 15px 0 7px;
+}
+select, input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 9px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #168052;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
+button:active { background: #0d603b; }
+#result { display: none; }
+.stop {
+  padding: 13px;
+  margin: 12px 0;
+  background: #eff8f1;
+  border-left: 4px solid #168052;
+  border-radius: 8px;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌿 Lahore Day Trip Planner</h1>
+  <p>Your personal AI-inspired Lahore travel guide</p>
+</header>
+
+<main>
+<section class="card">
+  <h2>Plan Your Perfect Day!</h2>
+  <p>Choose your preferences to create a Lahore sightseeing plan.</p>
+
+  <label for="budget">Your Budget</label>
+  <select id="budget">
+    <option value="low">Budget Friendly</option>
+    <option value="medium">Medium Budget</option>
+    <option value="high">Premium</option>
+  </select>
+
+  <label for="interest">What do you enjoy?</label>
+  <select id="interest">
+    <option value="history">History & Culture</option>
+    <option value="food">Food & Restaurants</option>
+    <option value="nature">Nature & Relaxation</option>
+    <option value="all">Everything</option>
+  </select>
+
+  <label for="time">Starting Time</label>
+  <select id="time">
+    <option value="morning">Morning (9 AM)</option>
+    <option value="afternoon">Afternoon (12 PM)</option>
+  </select>
+
+  <button onclick="makePlan()">✨ Generate My Trip</button>
+</section>
+
+<section class="card" id="result">
+  <h2>🗺️ Your Lahore Itinerary</h2>
+  <div id="plan"></div>
+  <button onclick="window.print()">Print My Trip</button>
+</section>
+</main>
+
+<footer>
+  Made with ❤️ for exploring Lahore, Pakistan
+</footer>
+
+<script>
+function makePlan() {
+  const interest = document.getElementById("interest").value;
+  const time = document.getElementById("time").value;
+  const budget = document.getElementById("budget").value;
+
+  let places = [];
+
+  if (interest === "history") {
+    places = [
+      ["Badshahi Mosque", "Explore Lahore's magnificent Mughal architecture."],
+      ["Lahore Fort", "Discover the city's historic royal fort."],
+      ["Wazir Khan Mosque", "Admire beautiful Mughal tile work."]
+    ];
+  } else if (interest === "food") {
+    places = [
+      ["Food Street", "Enjoy traditional Lahori food."],
+      ["Gawalmandi", "Explore famous local food spots."],
+      ["Fort Road Food Street", "Enjoy food with a historic view."]
+    ];
+  } else if (interest === "nature") {
+    places = [
+      ["Shalimar Gardens", "Explore beautiful historic gardens."],
+      ["Jilani Park", "Relax among greenery."],
+      ["Greater Iqbal Park", "Enjoy a peaceful outdoor visit."]
+    ];
+  } else {
+    places = [
+      ["Lahore Fort", "Explore Lahore's history."],
+      ["Badshahi Mosque", "Discover beautiful architecture."],
+      ["Food Street", "Taste delicious Lahori food."],
+      ["Greater Iqbal Park", "Relax and enjoy the outdoors."]
+    ];
+  }
+
+  let start = time === "morning" ? 9 : 12;
+  let html = `<p><b>Budget:</b> ${budget}</p>`;
+  html += `<p><b>Suggested starting time:</b> ${start}:00</p>`;
+  html += `<p>Here is your suggested day trip:</p>`;
+
+  places.forEach((place, i) => {
+    let hour = start + i * 2;
+    let displayHour = hour > 12 ? (hour - 12) + " PM" : hour + " AM";
+
+    html += `
+      <div class="stop">
+        <b>${i + 1}. ${place[0]}</b>
+        <p>${place[1]}</p>
+        <small>Suggested visit: ${displayHour}</small>
+      </div>`;
+  });
+
+  html += `<p>💡 Check opening hours, entry fees and travel times before visiting.</p>`;
+  html += `<p>Enjoy your Lahore adventure! ❤️</p>`;
+
+  document.getElementById("plan").innerHTML = html;
+  document.getElementById("result").style.display = "block";
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
